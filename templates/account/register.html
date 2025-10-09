@@ -1,0 +1,60 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+<div class="container mt-5">
+  <div class="card shadow">
+    <div class="card-header bg-primary text-white">
+      <h2 class="mb-0">Registration</h2>
+    </div>
+    <div class="card-body">
+      <form id="signupForm" method="post" novalidate>
+        {% csrf_token %}
+        
+        <div class="mb-3">
+          <label for="first_name" class="form-label">First Name</label>
+          <input type="text" class="form-control" name="first_name" id="first_name" value="Swarup" required>
+        </div>
+
+        <div class="mb-3">
+          <label for="last_name" class="form-label">Last Name</label>
+          <input type="text" class="form-control" name="last_name" id="last_name" value="Saha" required>
+        </div>
+
+        <div class="mb-3">
+          <label for="username" class="form-label">Username</label>
+          <input type="text" class="form-control" name="username" id="username" value="swarup_saha" required>
+        </div>
+
+        <div class="mb-3">
+          <label for="email" class="form-label">Email</label>
+          <input type="email" class="form-control" name="email" id="email" value="swarup@gmail.com" required>
+        </div>
+
+        <div class="mb-3">
+          <label for="password" class="form-label">Password</label>
+          <input type="password" class="form-control" name="password" id="password" value="Qwerty@1" required>
+        </div>
+
+        <div class="mb-3">
+          <label for="confirm_password" class="form-label">Confirm Password</label>
+          <input type="password" class="form-control" name="confirm_password" id="confirm_password" value="Qwerty@1" required>
+        </div>
+
+        <div class="mb-3">
+          <label for="role" class="form-label">Role</label>
+          <select class="form-select" name="role" id="role" required>
+            {% for value, label in roles %}
+              <option value="{{ value }}">{{ label }}</option>
+            {% endfor %}
+          </select>
+        </div>
+
+        <div id="message" class="mb-3"></div>
+        <button type="submit" class="btn btn-success" id="signup_btn">Register</button>
+      </form>
+    </div>
+  </div>
+</div>
+
+{% endblock %}

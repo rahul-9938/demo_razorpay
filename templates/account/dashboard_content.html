@@ -1,0 +1,13 @@
+<div class="container mt-5">
+    <div class="card shadow-sm">
+        <div class="card-body">
+            <h2 class="card-title">Welcome, <strong>{{ user.first_name }}</strong> ({{ user.role }})</h2>
+            <p class="card-text">You are logged in as <strong>{{ username }}</strong>.</p>
+
+            <div class="mt-4">
+                <form style="display: none;">{% csrf_token %}</form>
+                <button class="btn btn-outline-danger mt-3" id="logout-btn">Logout</button>
+            </div>
+        </div>
+    </div>
+</div>
